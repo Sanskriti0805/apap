@@ -38,12 +38,15 @@ describe('export-template CLI', () => {
     it('writes model file names with forward slashes on every platform', () => {
         const directory = mkdtempSync(join(tmpdir(), 'apap-export-template-'));
         try {
+            const template = join(directory, 'template');
+            cpSync(join(__dirname, '../test/archives/latedeliveryandpenalty-typescript'), template, {
+                recursive: true,
+            });
             const destination = join(directory, 'template.json');
-            execFileSync(process.execPath, [
-                join(__dirname, 'export-template.js'),
-                join(__dirname, '../test/archives/latedeliveryandpenalty-typescript'),
-                destination,
-            ], { timeout: 30_000 });
+
+            execFileSync(process.execPath, [join(__dirname, 'export-template.js'), template, destination], {
+                timeout: 30_000,
+            });
 
             const { templateModel } = JSON.parse(readFileSync(destination, 'utf8'));
             const names = templateModel.model.ctoFiles.map((file: { filename: string }) => file.filename);
