@@ -719,6 +719,8 @@ describe('templateService', () => {
                 ['a changed type', '{"name":"Ada","nested":{"count":"1"}}'],
                 ['a missing field', '{"name":"Ada"}'],
                 ['an extra field', '{"name":"Ada","nested":{"count":1},"note":""}'],
+                ['an added $class', '{"$class":"test@1.0.0.Request","name":"Ada","nested":{"count":1}}'],
+                ['an added nested $class', '{"name":"Ada","nested":{"$class":"test@1.0.0.Nested","count":1}}'],
                 ['text that is not JSON', 'Ada'],
                 ['null', null],
             ])('rejects %s', (_label, sampleRequest) => {
